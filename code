@@ -1,1 +1,35 @@
 
+/**
+ * @param {string} s
+ * @param {string} t
+ * @return {boolean}
+ */
+var isAnagram = function(s, t) {
+    if(s.length !== t.length) return false;
+
+    const c = {};
+
+    for(let char of s){
+        // console.log("== s string char: ", char);
+
+        c[char] = (c[char] || 0) + 1;
+
+        console.log("New value:", c[char]);
+        console.log("Object now:", c);
+        console.log("------------------");
+    }
+
+    for(let rchar of t){
+        console.log("== t char ==", rchar);
+
+        if(!c[rchar]){
+            return false; // no characher in this t string
+        }
+
+        console.log("== this chater count==", c[rchar]);
+        c[rchar]--;
+                console.log("After decrement:", c);
+        console.log("------------------");
+    }
+    return true;
+};
